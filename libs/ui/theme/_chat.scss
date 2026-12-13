@@ -1,0 +1,40 @@
+// "Ask about Asif" chat styles, unchanged from the classic site.
+
+.achat-launch { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60; display: inline-flex; align-items: center; gap: .6rem; padding: .8rem 1.2rem .8rem 1rem; border-radius: 999px; border: 1px solid var(--line-2); background: var(--panel); color: var(--ink); font: 500 .95rem/1.2 var(--sans); cursor: pointer; box-shadow: var(--shadow); transition: transform .2s, border-color .2s; }
+.achat-launch:hover { transform: translateY(-2px); border-color: var(--violet-2); }
+.achat-launch svg { width: 1.15rem; height: 1.15rem; color: var(--violet-2); }
+.achat-dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--faint); }
+.achat-dot.on { background: #34d399; box-shadow: 0 0 8px #34d399; }
+.achat-panel { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 61; width: min(25rem, calc(100vw - 2.5rem)); height: min(37rem, calc(100vh - 2.5rem)); display: flex; flex-direction: column; background: var(--panel); color: var(--ink); border: 1px solid var(--line-2); border-radius: 1.1rem; box-shadow: var(--shadow); overflow: hidden; }
+.achat-panel[hidden], .achat-launch[hidden], .achat-chips[hidden] { display: none; }
+.achat-head { display: flex; align-items: flex-start; gap: .75rem; padding: 1rem 1rem .85rem 1.1rem; border-bottom: 1px solid var(--line); }
+.achat-head h2 { font: 500 1.02rem/1.3 var(--sans); margin: 0; }
+.achat-head p { margin: .15rem 0 0; font-size: .8rem; color: var(--muted); line-height: 1.4; display: flex; align-items: center; gap: .4rem; }
+.achat-close { margin-left: auto; width: 2rem; height: 2rem; flex: none; border-radius: 50%; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; font-size: 1.1rem; line-height: 1; }
+.achat-log { flex: 1; overflow-y: auto; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .75rem; font-size: .93rem; line-height: 1.55; }
+.achat-msg { max-width: 88%; padding: .65rem .85rem; border-radius: .9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.achat-msg.bot { align-self: flex-start; background: var(--panel-2); border: 1px solid var(--line); border-bottom-left-radius: .3rem; }
+.achat-msg.me { align-self: flex-end; background: var(--violet); color: #fff; border-bottom-right-radius: .3rem; }
+.achat-msg.note { align-self: stretch; max-width: none; background: transparent; border: 1px dashed var(--line-2); color: var(--muted); font-size: .86rem; }
+.achat-how { margin-top: .35rem; padding: 0; border: 0; background: none; color: var(--violet-2); font: 500 .78rem/1.3 var(--sans); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.achat-howbox { padding: .8rem 1.1rem .9rem; border-bottom: 1px solid var(--line); background: var(--panel-2); font-size: .82rem; line-height: 1.5; color: var(--muted); }
+.achat-howbox strong { color: var(--ink); font-weight: 500; }
+.achat-howbox ol { margin: .4rem 0 0; padding-left: 1.1rem; }
+.achat-howbox li { margin: .2rem 0; }
+.achat-howbox[hidden] { display: none; }
+.achat-src { display: block; margin-top: .5rem; font-size: .76rem; color: var(--muted); white-space: normal; }
+.achat-typing::after { content: "…"; animation: achat-blink 1s steps(2) infinite; }
+@keyframes achat-blink { 50% { opacity: .2; } }
+.achat-chips { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0 1.1rem .75rem; }
+.achat-chips button { border: 1px solid var(--line-2); background: transparent; color: var(--ink); border-radius: 999px; padding: .4rem .75rem; font: .8rem/1.3 var(--sans); cursor: pointer; text-align: left; }
+.achat-chips button:hover { border-color: var(--violet-2); }
+.achat-form { display: flex; gap: .5rem; padding: .75rem; border-top: 1px solid var(--line); }
+.achat-form textarea { flex: 1; resize: none; min-height: 2.6rem; max-height: 7rem; padding: .65rem .8rem; border-radius: .75rem; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); font: .93rem/1.4 var(--sans); }
+.achat-form textarea:focus { outline: none; border-color: var(--violet-2); }
+.achat-send { flex: none; width: 2.6rem; height: 2.6rem; align-self: flex-end; border-radius: .75rem; border: 0; background: var(--violet); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.achat-send:disabled { opacity: .45; cursor: default; }
+.achat-send svg { width: 1.1rem; height: 1.1rem; }
+.achat-foot { padding: 0 1rem .7rem; font-size: .72rem; color: var(--faint); line-height: 1.4; }
+@media (max-width: 520px) { .achat-panel { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; border: 0; } .achat-launch span.achat-label { display: none; } .achat-launch { padding: .85rem; } }
+@media (prefers-reduced-motion: reduce) { .achat-launch { transition: none; } .achat-typing::after { animation: none; } }
+

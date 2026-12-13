@@ -1,0 +1,23 @@
+<section class="section" id="workflow" aria-labelledby="workflow-title" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">AI-assisted delivery</p>
+        <h2 class="title" id="workflow-title">From ticket to <em>tested code</em></h2>
+        <p class="lede">The agent workflow I run with my team, using Claude and GPT models inside VS Code.</p>
+      </div>
+      <ol class="flow" id="flow">
+        <li style="--d:.0s"><h3>Read the ticket</h3><p>An orchestrator picks up the Jira or Aha! ticket and checks the acceptance criteria.</p></li>
+        <li style="--d:.25s"><h3>Plan</h3><p>A planning agent breaks the story into tasks mapped to the right module and API.</p></li>
+        <li style="--d:.5s"><h3>Branch &amp; build</h3><p>An implementation agent creates the branch and writes the change to our patterns.</p></li>
+        <li style="--d:.75s"><h3>Review</h3><p>A review agent checks design, security and accessibility with SonarQube and Fortify.</p></li>
+        <li style="--d:1s"><h3>Test</h3><p>Test agents write and run unit tests until the change passes.</p></li>
+        <li style="--d:1.25s"><h3>Hand off</h3><p>An engineer reviews the pull request before it moves through CI/CD.</p></li>
+      </ol>
+      <div class="guardrails">
+        <div class="guardrail reveal" style="--d:.0s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><h3>A human approves</h3><p>Every change is reviewed by an engineer before it merges.</p></div>
+        <div class="guardrail reveal" style="--d:.1s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg><h3>Same quality gates</h3><p>Coverage, security scans and accessibility checks apply to agents too.</p></div>
+        <div class="guardrail reveal" style="--d:.2s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Least context</h3><p>Agents get only what the task needs. No customer data goes into prompts.</p></div>
+        <div class="guardrail reveal" style="--d:.3s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h12"/><path d="M9 7h6M9 11h6"/></svg><h3>Shared playbook</h3><p>What works becomes team prompts and agent instructions.</p></div>
+      </div>
+    </div>
+  </section>

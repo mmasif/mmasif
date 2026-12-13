@@ -1,0 +1,51 @@
+// Generated from mmasif.com/index.html so the Angular apps match the current site.
+// Colors, fonts and spacing for dark (default) and light themes.
+:root {
+  --bg: #12100d;
+  --bg-2: #181512;
+  --panel: #1d1915;
+  --panel-2: #241f1a;
+  --line: #2e2822;
+  --line-2: #3d362e;
+  --ink: #f5f1ea;
+  --muted: #b3aa9c;
+  --faint: #7a7164;
+  --violet: #8b5cf6;
+  --violet-2: #a78bfa;
+  --coral: #f07a54;
+  --cream: #f5f1ea;
+  --cobalt: var(--violet-2);           /* used by the diagrams */
+  --amber: var(--coral);
+  --cobalt-glow: rgba(139, 92, 246, 0.28);
+  --amber-glow: rgba(240, 122, 84, 0.3);
+  --grad: linear-gradient(100deg, var(--violet), var(--coral));
+  --shadow: 0 30px 70px -35px rgba(0, 0, 0, 0.8);
+
+  --serif: "Plus Jakarta Sans", system-ui, sans-serif;  /* site default font */
+  --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --display: var(--sans);              /* diagram labels */
+
+  --wrap: 1180px;
+  --gutter: clamp(1.1rem, 4vw, 2.5rem);
+  --section: clamp(5rem, 10vw, 8.5rem);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f6f2eb;
+  --bg-2: #efe9df;
+  --panel: #fffdf9;
+  --panel-2: #f4eee5;
+  --line: #e2d9cc;
+  --line-2: #d2c7b7;
+  --ink: #1b1713;
+  --muted: #5f564b;
+  --faint: #93897b;
+  --violet: #6d3ef0;
+  --violet-2: #6d3ef0;
+  --coral: #d9572f;
+  --cobalt-glow: rgba(109, 62, 240, 0.18);
+  --amber-glow: rgba(217, 87, 47, 0.2);
+  --shadow: 0 30px 70px -40px rgba(60, 40, 20, 0.35);
+  color-scheme: light;
+}

@@ -1,0 +1,7 @@
+{
+  "email": "you@example.com",
+  "phone": "(555) 123-4567",
+  "phoneHref": "tel:+15551234567",
+  "resume": "https://example.com/resume.pdf",
+  "linkedin": "https://www.linkedin.com/in/your-profile/"
+}

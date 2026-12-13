@@ -1,0 +1,26 @@
+// Generated from mmasif.com/index.html so the Angular apps match the current site.
+// Reset, body, focus ring and shared typography (.eyebrow, .title, .lede, .pill ...).
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background-color .4s, color .4s; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { margin: 0; font-weight: 400; }
+p { margin: 0 0 1em; }
+em { font-style: italic; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.skip { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--ink); color: var(--bg); padding: .5rem 1rem; }
+.skip:focus { left: 1rem; top: 1rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- shared type ---------- */
+.eyebrow { font-family: var(--sans); font-size: .76rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--coral); margin: 0 0 1.1rem; }
+.eyebrow.violet { color: var(--violet-2); }
+.title { font-family: var(--serif); font-weight: 400; font-size: clamp(2.3rem, 3.6vw + .8rem, 3.9rem); line-height: 1.06; letter-spacing: -.02em; font-variation-settings: "opsz" 144; }
+.title em { font-style: italic; font-weight: 400; color: var(--coral); }
+.title em.v { color: var(--violet-2); }
+.lede { color: var(--muted); font-size: 1.12rem; max-width: 40rem; }
+.section { padding: var(--section) 0; position: relative; }
+.section-head { margin-bottom: clamp(2.5rem, 5vw, 3.75rem); }
+.section-head .lede { margin-top: 1.1rem; }

@@ -43,3 +43,27 @@ Thumbs.db
 .nx/migrate-runs
 .claude/worktrees
 .claude/settings.local.json
+
+.angular
+
+__screenshots__/
+
+# ---- mmasif: never publish secrets or personal data ----
+# Personal contact details are loaded at runtime (see apps/shell/public/contact.example.json)
+apps/shell/public/contact.json
+# Server-side settings and secrets live outside this repo; block them here too, just in case
+**/chat-config.php
+**/notify-config.php
+**/config.php
+.chat-secret
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+# Build and deploy output
+deploy/
+*.zip
+*.log
+.nx/

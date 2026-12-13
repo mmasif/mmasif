@@ -1,0 +1,63 @@
+<section class="section" id="lab" aria-labelledby="lab-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow violet">Architecture patterns</p>
+        <h2 class="title" id="lab-title">The blueprints behind <em>agentic systems</em></h2>
+        <p class="lede">Four patterns I design production AI and platforms around: multi-agent orchestration, MCP, RAG and micro frontends. Each one is a live diagram. Pick one to see it run.</p>
+      </div>
+      <div class="lab reveal">
+        <div class="lab-tabs" role="tablist" aria-label="Topics">
+          <button class="lab-tab" role="tab" id="tab-agents" aria-controls="panel-agents" aria-selected="true">Multi-agent patterns</button>
+          <button class="lab-tab" role="tab" id="tab-mcp" aria-controls="panel-mcp" aria-selected="false" tabindex="-1">Model Context Protocol</button>
+          <button class="lab-tab" role="tab" id="tab-rag" aria-controls="panel-rag" aria-selected="false" tabindex="-1">RAG</button>
+          <button class="lab-tab" role="tab" id="tab-mfe" aria-controls="panel-mfe" aria-selected="false" tabindex="-1">Micro frontends</button>
+        </div>
+
+        <div class="lab-panel" role="tabpanel" id="panel-agents" aria-labelledby="tab-agents">
+          <div>
+            <h3>One agent rarely does it all.</h3>
+            <p>Good agent systems split work across specialists and choose how they cooperate. Sequential agents hand work down a line. Parallel agents tackle independent parts at once. Loop agents keep refining until a check passes.</p>
+            <p>Choosing the right pattern is an architecture decision, just like choosing between a queue and a direct call.</p>
+            <p class="used"><strong>Where I've used it:</strong> turning PDF forms into digital forms, with parallel agents extracting fields, layout and rules, and a loop agent validating the result.</p>
+          </div>
+          <div>
+            <div class="seg" role="group" aria-label="Pattern">
+              <button type="button" data-pattern="sequential" aria-pressed="true">Sequential</button>
+              <button type="button" data-pattern="parallel" aria-pressed="false">Parallel</button>
+              <button type="button" data-pattern="loop" aria-pressed="false">Loop</button>
+            </div>
+            <div class="lab-visual"><svg class="dg" id="agentsGraph" role="img" aria-label="Diagram of the selected multi-agent pattern"></svg><p class="lab-caption" id="agentsCaption"></p></div>
+          </div>
+        </div>
+
+        <div class="lab-panel" role="tabpanel" id="panel-mcp" aria-labelledby="tab-mcp" hidden>
+          <div>
+            <h3>A standard plug for tools.</h3>
+            <p>The Model Context Protocol gives an AI agent one consistent way to discover and call tools: ticketing, source control, code quality, security scanning, documentation. Each tool sits behind its own MCP server, so adding a capability doesn't mean rewriting the agent.</p>
+            <p>It also gives you a single place to control what an agent is allowed to touch.</p>
+            <p class="used"><strong>Where I've used it:</strong> connecting coding agents to Jira, GitHub, SonarQube and Fortify, so reviews and security fixes start from real findings.</p>
+          </div>
+          <div class="lab-visual"><svg class="dg" id="mcpGraph" role="img" aria-label="Diagram of an agent calling tools through MCP servers"></svg><p class="lab-caption" id="mcpCaption"></p></div>
+        </div>
+
+        <div class="lab-panel" role="tabpanel" id="panel-rag" aria-labelledby="tab-rag" hidden>
+          <div>
+            <h3>Answers grounded in your own documents.</h3>
+            <p>Retrieval-augmented generation keeps a model honest. Documents are split into chunks, turned into embeddings and stored in a vector index. At question time, the closest chunks are retrieved and handed to the model as context, so it answers from your facts instead of guessing.</p>
+            <p class="used"><strong>Why it matters:</strong> in compliance-heavy domains, an answer you can trace back to a source is worth far more than a fluent one.</p>
+          </div>
+          <div class="lab-visual"><svg class="dg" id="ragGraph" role="img" aria-label="Diagram of a retrieval-augmented generation pipeline"></svg><p class="lab-caption" id="ragCaption"></p></div>
+        </div>
+
+        <div class="lab-panel" role="tabpanel" id="panel-mfe" aria-labelledby="tab-mfe" hidden>
+          <div>
+            <h3>Ship one part without redeploying the rest.</h3>
+            <p>A shell application loads independently built micro frontends at runtime with Module Federation. Each team owns a remote, releases on its own schedule, and builds from one shared UI kit so the whole product still looks and behaves the same.</p>
+            <p class="used"><strong>Where I've used it:</strong> an enterprise onboarding platform where tax, eligibility and state forms each ship as their own remote.</p>
+            <button class="btn btn-ghost lab-action" type="button" id="deployBtn">Deploy one remote</button>
+          </div>
+          <div class="lab-visual"><svg class="dg" id="mfeGraph" role="img" aria-label="Diagram of a shell application loading micro frontends"></svg><p class="lab-caption" id="mfeCaption"></p></div>
+        </div>
+      </div>
+    </div>
+  </section>

@@ -1,0 +1,33 @@
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span [style.transform]="'scaleX(' + progress() + ')'"></span></div>
+
+<header class="site-header" [class.scrolled]="scrolled() || menuOpen()">
+  <div class="wrap">
+    <a class="brand" routerLink="/" aria-label="Muhammad Asif, home">asif<span>.</span></a>
+    <nav class="nav" id="nav" aria-label="Main" [class.open]="menuOpen()">
+      @for (item of nav; track item.anchor) {
+        <a [href]="'#' + item.anchor" [class.current]="current() === item.anchor" (click)="go(item.anchor, $event)">{{ item.label }}</a>
+      }
+    </nav>
+    <a class="pill solid small header-contact" href="#contact" (click)="go('contact', $event)">Contact</a>
+    <button class="theme-dot" type="button" (click)="toggleTheme()"
+            [attr.aria-label]="theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"><i></i></button>
+    <button class="menu-btn" type="button" aria-controls="nav" (click)="menuOpen.set(!menuOpen())"
+            [attr.aria-expanded]="menuOpen()" [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <router-outlet />
+</main>
+
+<div class="wrap">
+  <footer class="footer">
+    <span class="brand">asif<span>.</span></span>
+    <span>&copy; {{ year }} Muhammad Asif. Angular shell with Native Federation micro frontends.</span>
+  </footer>
+</div>
+
+<mm-chat-launcher />

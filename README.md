@@ -1,96 +1,56 @@
-# Mmasif
+# mmasif.com: Angular micro frontends with Native Federation
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+The source of [mmasif.com](https://mmasif.com), Muhammad Asif's portfolio, built as an **Angular 22 shell
+with eight independently built micro frontends** in an **Nx** monorepo, using
+[Native Federation](https://www.npmjs.com/package/@angular-architects/native-federation).
+It deploys as static files to ordinary shared hosting.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
-
-[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/intro#learn-nx?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
-
-## Run tasks
-
-To run tasks with Nx use:
-
-```sh
-npx nx <target> <project-name>
+```
+mmasif.com  (shell: header, nav, hero, theme, footer)
+ ├─ about        eager   loads with the home page
+ ├─ knowledge    eager   live architecture diagrams (multi-agent, MCP, RAG, micro frontends)
+ ├─ projects     eager   agent "fleet" with architecture briefs
+ ├─ workflow     lazy    loads on demand: nav button or the "Load" card in its place
+ ├─ experience   lazy
+ ├─ skills       lazy
+ ├─ contact      lazy
+ └─ chat         lazy    the "Ask about Asif" RAG assistant, loaded when the chat is opened
 ```
 
-For example:
+## Architecture highlights
 
-```sh
-npx nx build myproject
+| Decision | Why |
+|---|---|
+| **Native Federation, dynamic host** | Remote locations are read at runtime from `federation.manifest.json`, so a remote can be redeployed or moved without rebuilding the shell. Native Federation works with Angular's esbuild builder. |
+| **Eager and lazy remotes side by side** | First-screen sections load at startup; the rest cost nothing until a visitor asks for them. Which is which is one flag in `apps/shell/src/app/sections.service.ts`. |
+| **One page, slots in a fixed order** | Lazy sections fill their own slot in the original order, whatever order they are loaded in, so the page always reads top to bottom. |
+| **Failure isolation** | Every remote load has a loading state and a fallback with Retry. One remote being down never breaks the page. |
+| **Shared design tokens** | `libs/ui/theme` holds CSS variables used by every app; switching `data-theme` on `<html>` restyles all loaded remotes at once. |
+| **Shared library** `@mmasif/ui` | Diagram engine and animation helpers (`libs/ui/src`), imported by the shell and remotes. |
+| **Strangler-fig migration** | The original hand-built site's JavaScript was moved into Angular components as-is (with cleanup on destroy), so design and animations stayed identical; typed rewrites follow piece by piece. The chat remote is the fully typed, signals-based example. |
+| **No personal data in code** | Contact details load at runtime from `/contact.json`, which is not in the repo (see `apps/shell/public/contact.example.json`). |
+
+## Run locally
+
+Requires Node.js 20+.
+
+```bash
+npm install
+cp apps/shell/public/contact.example.json apps/shell/public/contact.json   # then edit
+npm start                  # shell on http://localhost:4200, remotes on ports 4201-4208
 ```
 
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
+Each remote also runs on its own, for example `npx nx serve experience` (http://localhost:4201).
 
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+The chat needs the separate RAG service and its PHP gateway (not in this repo); without them it
+shows "Offline", which is the designed fallback.
 
-## Add new projects
+## Build
 
-While you could add new projects to your workspace manually, you might want to leverage [Nx plugins](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) and their [code generation](https://nx.dev/features/generate-code?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) feature.
-
-To install a new plugin you can use the `nx add` command. Here's an example of adding the React plugin:
-```sh
-npx nx add @nx/react
+```bash
+npm run build:all          # production builds of the shell and every remote into dist/apps/*
 ```
 
-Use the plugin's generator to create new projects. For example, to create a new React app or library:
+## Tech
 
-```sh
-# Generate an app
-npx nx g @nx/react:app demo
-
-# Generate a library
-npx nx g @nx/react:lib some-lib
-```
-
-You can use `npx nx list` to get a list of installed plugins. Then, run `npx nx list <plugin-name>` to learn about more specific capabilities of a particular plugin. Alternatively, [install Nx Console](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) to browse plugins and generators in your IDE.
-
-[Learn more about Nx plugins &raquo;](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) | [Browse the plugin registry &raquo;](https://nx.dev/plugin-registry?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Set up CI!
-
-### Step 1
-
-To connect to Nx Cloud, run the following command:
-
-```sh
-npx nx connect
-```
-
-Connecting to Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
-
-- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-### Step 2
-
-Use the following command to configure a CI workflow for your workspace:
-
-```sh
-npx nx g ci-workflow
-```
-
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Install Nx Console
-
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
-
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Useful links
-
-Learn more:
-
-- [Learn more about this workspace setup](https://nx.dev/getting-started/intro#learn-nx?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-And join the Nx community:
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+Angular 22 · Nx · Native Federation · TypeScript · RxJS · Signals · SCSS · esbuild · Vitest

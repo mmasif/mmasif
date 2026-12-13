@@ -1,0 +1,16 @@
+// The mmasif.com theme, shared by the shell and every micro frontend (libs/ui/theme).
+@use '../../../libs/ui/theme/theme';
+
+// Shell layout
+.page .title { margin-bottom: 1rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+.card { display: block; padding: 1.4rem 1.4rem 1.3rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--panel); color: var(--ink); text-decoration: none; transition: transform .2s, border-color .2s; }
+.card:hover { transform: translateY(-3px); border-color: var(--violet-2); }
+.card h3 { font-size: 1.1rem; font-weight: 500; margin: 0 0 .35rem; }
+.card p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.card code, .fallback code { font-family: var(--mono); font-size: .8rem; color: var(--violet-2); }
+.fallback { max-width: 38rem; padding: 1.6rem; border: 1px dashed var(--line-2); border-radius: 1rem; background: var(--panel); }
+.fallback h2 { font-size: 1.35rem; font-weight: 500; margin-bottom: .6rem; }
+.fallback p { color: var(--muted); }
+.fallback .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
+.footer { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; justify-content: space-between; padding: 2rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--faint); font-size: .85rem; }

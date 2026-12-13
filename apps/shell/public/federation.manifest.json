@@ -1,0 +1,10 @@
+{
+  "about": "http://localhost:4206/remoteEntry.json",
+  "knowledge": "http://localhost:4207/remoteEntry.json",
+  "projects": "http://localhost:4202/remoteEntry.json",
+  "workflow": "http://localhost:4208/remoteEntry.json",
+  "experience": "http://localhost:4201/remoteEntry.json",
+  "skills": "http://localhost:4203/remoteEntry.json",
+  "contact": "http://localhost:4204/remoteEntry.json",
+  "chat": "http://localhost:4205/remoteEntry.json"
+}

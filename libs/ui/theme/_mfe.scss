@@ -1,0 +1,49 @@
+// Styles added for the Angular micro frontends (not on the classic site).
+.page { padding: 8rem 0 5rem; min-height: 72vh; }
+.legend { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; font-size: .82rem; color: var(--muted); }
+.lvl { padding: .2rem .6rem; border: 1px solid var(--line-2); border-radius: 999px; }
+.lvl.expert, .chips li.expert { border-color: var(--violet-2); color: var(--ink); background: color-mix(in srgb, var(--violet) 14%, transparent); }
+.lvl.strong, .chips li.strong { border-color: var(--coral); color: var(--ink); background: color-mix(in srgb, var(--coral) 10%, transparent); }
+.proj-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 2rem; }
+.proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.25rem; align-items: start; }
+.proj-card { padding: 1.5rem; border: 1px solid var(--line); border-radius: 1.1rem; background: var(--panel); }
+.proj-card.open { border-color: var(--violet-2); }
+.proj-card h2 { font-size: 1.25rem; font-weight: 500; margin: .35rem 0 .5rem; }
+.proj-meta { display: flex; justify-content: space-between; gap: 1rem; margin: 0; font: .74rem var(--mono); color: var(--coral); text-transform: uppercase; letter-spacing: .08em; }
+.proj-summary { color: var(--muted); font-size: .95rem; }
+.proj-pipe { list-style: none; margin: 1rem 0 1.25rem; padding: 0; display: grid; gap: .5rem; counter-reset: step; }
+.proj-pipe li { display: grid; grid-template-columns: 1.6rem 1fr; column-gap: .6rem; font-size: .88rem; counter-increment: step; }
+.proj-pipe li::before { content: counter(step); grid-row: span 2; width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; font: .75rem var(--mono); border: 1px solid var(--line-2); color: var(--violet-2); }
+.proj-pipe strong { font-weight: 500; }
+.proj-pipe span { color: var(--muted); }
+.proj-brief { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.proj-brief h3 { font-size: .95rem; font-weight: 500; margin: 1rem 0 .35rem; }
+.proj-brief p { color: var(--muted); font-size: .93rem; }
+.proj-impact { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .75rem; }
+.proj-impact li { padding: .75rem; border: 1px solid var(--line); border-radius: .75rem; }
+.proj-impact strong { display: block; font-weight: 500; color: var(--ink); }
+.proj-impact span { font-size: .8rem; color: var(--muted); }
+
+// Lazy micro frontend "Load" cards and badge (shell)
+.slot { scroll-margin-top: 5rem; }
+.mfe-card { width: 100%; margin: 2.5rem 0; display: flex; align-items: center; gap: 1.1rem; text-align: left; padding: 1.4rem 1.6rem; border-radius: 1.1rem; border: 1px dashed var(--line-2); background: color-mix(in srgb, var(--panel) 70%, transparent); color: var(--ink); font: inherit; cursor: pointer; transition: border-color .25s, background-color .25s, transform .25s; position: relative; overflow: hidden; }
+.mfe-card:hover:not(:disabled) { border-color: var(--violet-2); border-style: solid; transform: translateY(-2px); background: var(--panel); }
+.mfe-card:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+.mfe-icon { flex: none; width: 2.9rem; height: 2.9rem; border-radius: 50%; display: grid; place-items: center; font-size: 1.2rem; color: var(--coral); background: color-mix(in srgb, var(--coral) 12%, transparent); border: 1px solid color-mix(in srgb, var(--coral) 40%, transparent); }
+.mfe-text { display: grid; gap: .2rem; min-width: 0; flex: 1; }
+.mfe-kicker { font: 600 .72rem/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--violet-2); }
+.mfe-title { font-size: 1.12rem; font-weight: 500; }
+.mfe-meta { font-size: .85rem; color: var(--muted); }
+.mfe-meta code { font-family: var(--mono); font-size: .78rem; color: var(--violet-2); }
+.mfe-go { flex: none; padding: .6rem 1.1rem; border-radius: 999px; background: var(--cream); color: #1b1713; font-weight: 500; font-size: .9rem; }
+:root[data-theme="light"] .mfe-go { background: #1b1713; color: #f6f2eb; }
+.mfe-card.loading { cursor: progress; border-style: solid; border-color: var(--violet-2); }
+.mfe-card.loading::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--violet) 16%, transparent) 50%, transparent 70%); animation: mfe-shimmer 1.1s linear infinite; }
+.mfe-card.loading .mfe-go { opacity: .5; }
+.mfe-card.failed { cursor: default; border-color: var(--coral); }
+.mfe-card.failed .mfe-icon { color: #fff; background: var(--coral); }
+@keyframes mfe-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.mfe-badge { margin: 2rem 0 -1rem; display: inline-flex; gap: .4rem; align-items: center; padding: .35rem .8rem; border-radius: 999px; border: 1px solid var(--line-2); font: .76rem var(--mono); color: var(--muted); }
+.mfe-badge b { color: var(--violet-2); font-weight: 500; }
+@media (max-width: 640px) { .mfe-card { flex-wrap: wrap; } .mfe-go { margin-left: 3.9rem; } }
+@media (prefers-reduced-motion: reduce) { .mfe-card.loading::after { animation: none; } }

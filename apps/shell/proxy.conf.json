@@ -1,0 +1,7 @@
+{
+  "/chat.php": {
+    "target": "http://localhost:8000",
+    "secure": false,
+    "changeOrigin": false
+  }
+}

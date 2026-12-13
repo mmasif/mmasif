@@ -1,0 +1,59 @@
+<section class="section" id="projects" aria-labelledby="projects-title" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow violet">Agent systems &middot; Platform architecture &middot; Flagship builds</p>
+        <h2 class="title" id="projects-title">What I've <em class="v">architected &amp; shipped</em></h2>
+        <p class="lede">Six agents, one for each system I've designed or led. Pick one to bring it online and open its architecture brief: the pipeline, the problem, what I built, and a live simulation.</p>
+      </div>
+      <div class="filters reveal" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">All <b id="count-all">0</b></button>
+        <button type="button" data-filter="ai" aria-pressed="false">Agentic AI <b id="count-ai">0</b></button>
+        <button type="button" data-filter="enterprise" aria-pressed="false">Enterprise platforms <b id="count-enterprise">0</b></button>
+        <button type="button" data-filter="federal" aria-pressed="false">Federal systems <b id="count-federal">0</b></button>
+      </div>
+
+      <div class="fleet reveal">
+        <svg class="traces" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 18H22V40H50V62H78V84H100"/><path class="live" d="M0 18H22V40H50V62H78V84H100"/>
+          <path d="M100 12H70V34H40V56H12V92H0"/><path class="live c" d="M100 12H70V34H40V56H12V92H0"/>
+          <path d="M50 0V40M50 62V100"/><path class="live" d="M50 0V40M50 62V100"/>
+        </svg>
+        <div class="fleet-bar" aria-hidden="true">
+          <span class="fleet-dot"></span><span>robo deck &middot; agent fleet</span><span class="fleet-count" id="fleetCount">6 online</span>
+        </div>
+        <div class="stations" id="stations"></div>
+      </div>
+      <div class="legend reveal" id="legend" aria-label="Project index"></div>
+
+      <article class="brief" id="brief" hidden aria-live="polite">
+        <header class="brief-head">
+          <div class="brief-bot" id="briefBot" aria-hidden="true"></div>
+          <div>
+            <p class="brief-code" id="briefCode"></p>
+            <h3 id="briefTitle" tabindex="-1"></h3>
+            <p class="brief-sum" id="briefSummary"></p>
+          </div>
+          <button class="brief-close" type="button" id="briefClose">Close brief <span aria-hidden="true">&times;</span></button>
+        </header>
+        <ol class="brief-pipe" id="briefPipe" aria-label="Architecture pipeline"></ol>
+        <div class="brief-cols">
+          <div>
+            <h4>The engineering challenge</h4>
+            <p id="briefChallenge"></p>
+            <h4>What I architected &amp; built</h4>
+            <p id="briefBuilt"></p>
+          </div>
+          <div class="brief-impact" id="briefImpact"></div>
+        </div>
+        <div class="sim">
+          <div class="sim-head">
+            <span>Live architecture simulation &middot; illustrative</span>
+            <div class="sim-steps" id="simSteps" role="tablist" aria-label="Simulation steps"></div>
+          </div>
+          <pre class="sim-screen" id="simScreen" aria-live="polite"></pre>
+        </div>
+        <h4>Stack &amp; protocols</h4>
+        <ul class="chips" id="briefStack"></ul>
+      </article>
+    </div>
+  </section>

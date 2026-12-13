@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-kind="sans">
+  <head>
+    <meta charset="utf-8" />
+    <title>Muhammad Asif | Technical Architect, Generative AI and Agentic Engineering</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Muhammad Asif is a Technical Architect with 18+ years building enterprise platforms, from Angular micro frontends to multi-agent AI workflows that take tickets from plan to tested code." />
+    <meta name="author" content="Muhammad Asif" />
+    <link rel="canonical" href="https://mmasif.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mmasif.com/" />
+    <meta property="og:title" content="Muhammad Asif | Technical Architect" />
+    <meta property="og:description" content="I design enterprise platforms, and the AI agents that help build them." />
+    <meta property="og:image" content="https://mmasif.com/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#12100d" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" id="fontLink" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <script>
+  /* Font options. Change DEFAULT_FONT to switch the whole site, or add ?font=name to the address to preview one. */
+  (function () {
+    var DEFAULT_FONT = 'jakarta';
+    var G = 'https://fonts.googleapis.com/css2?family=';
+    var M = '&family=JetBrains+Mono:wght@400;500&display=swap';
+    var FONTS = {
+      jakarta:   { kind: 'sans',  head: 'Plus Jakarta Sans', body: 'Plus Jakarta Sans', url: G + 'Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..700' + M },
+      inter:     { kind: 'sans',  head: 'Inter Tight',       body: 'Inter',             url: G + 'Inter+Tight:ital,wght@0,400..800;1,400..700&family=Inter:wght@400;500;600' + M },
+      grotesk:   { kind: 'sans',  head: 'Space Grotesk',     body: 'Inter',             url: G + 'Space+Grotesk:wght@400..700&family=Inter:wght@400;500;600' + M },
+      outfit:    { kind: 'sans',  head: 'Outfit',            body: 'Outfit',            url: G + 'Outfit:wght@300..800' + M },
+      playfair:  { kind: 'serif', head: 'Playfair Display',  body: 'Inter',             url: G + 'Playfair+Display:ital,wght@0,400..800;1,400..700&family=Inter:wght@400;500;600' + M },
+      fraunces:  { kind: 'serif', head: 'Fraunces',          body: 'Inter',             url: G + 'Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@400;500;600' + M }
+    };
+    var pick = new URLSearchParams(location.search).get('font');
+    var f = FONTS[pick] || FONTS[DEFAULT_FONT];
+    document.getElementById('fontLink').href = f.url;
+    var r = document.documentElement;
+    r.setAttribute('data-kind', f.kind);
+    r.style.setProperty('--serif', '"' + f.head + '", ' + (f.kind === 'serif' ? 'Georgia, serif' : 'system-ui, sans-serif'));
+    r.style.setProperty('--sans', '"' + f.body + '", system-ui, sans-serif');
+  })();
+</script>
+    <script>
+      /* Apply the saved theme before Angular starts, so the page never flashes the wrong colors. */
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      })();
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Muhammad Asif",
+  "url": "https://mmasif.com/",
+  "jobTitle": "Technical Architect",
+  "sameAs": [
+    "https://www.linkedin.com/in/mmasif/"
+  ],
+  "knowsAbout": [
+    "Generative AI",
+    "AI Agents",
+    "Multi-agent orchestration",
+    "Model Context Protocol",
+    "Retrieval-Augmented Generation",
+    "Angular",
+    "Micro Frontends",
+    "Native Federation",
+    "Module Federation",
+    "Enterprise Architecture"
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <mm-root></mm-root>
+    <script>
+  /* Visit alerts: tells notify.php someone opened the page, so you get an email.
+     Open the site once with ?notrack at the end of the address to stop alerts for your own browser; ?track turns them back on. */
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.has('notrack')) localStorage.setItem('noVisitAlert', '1');
+      if (q.has('track')) localStorage.removeItem('noVisitAlert');
+      if (localStorage.getItem('noVisitAlert') === '1') return;
+    } catch (e) {}
+    if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || navigator.webdriver) return;
+    function send(ev) {
+      try {
+        var d = new FormData();
+        d.append('event', ev);
+        d.append('page', location.pathname);
+        d.append('ref', document.referrer || '');
+        d.append('lang', navigator.language || '');
+        d.append('screen', screen.width + 'x' + screen.height);
+        d.append('tz', (Intl.DateTimeFormat().resolvedOptions().timeZone) || '');
+        if (navigator.sendBeacon) navigator.sendBeacon('notify.php', d);
+        else fetch('notify.php', { method: 'POST', body: d, keepalive: true });
+      } catch (e) {}
+    }
+    send('visit');
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href$=".pdf"]');
+      if (a) send('resume');
+    });
+  })();
+</script>
+  </body>
+</html>

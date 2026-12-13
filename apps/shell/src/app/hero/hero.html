@@ -1,0 +1,33 @@
+<section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true"><canvas id="net"></canvas></div>
+    <div class="wrap">
+      <div>
+        <p class="eyebrow violet fade-in">Technical Architect &middot; Generative AI &amp; Agentic Engineering</p>
+        <h1><span class="w">Muhammad</span> <span class="w"><strong>Asif</strong></span></h1>
+        <p class="typing fade-in" style="animation-delay:.3s" aria-live="off">Building <b id="typed">multi-agent AI workflows</b><span class="caret" aria-hidden="true"></span></p>
+        <p class="lede fade-in" style="animation-delay:.45s">I design enterprise platforms and the AI agents that help build them. 18 years architecting mission-critical systems for federal agencies, unions and enterprise HR technology, from Java to Angular micro frontends to agentic AI.</p>
+        <div class="stats fade-in" style="animation-delay:.6s">
+          <div><b data-count="18" data-suffix="+">18+</b><span>Years architecting mission-critical systems</span></div>
+          <div><b data-count="7">7</b><span>AI agents in my delivery workflow</span></div>
+          <div><b data-count="100" data-suffix="%">100%</b><span>AI changes reviewed by an engineer</span></div>
+        </div>
+        <div class="actions fade-in" style="animation-delay:.75s">
+          <a class="pill solid" href="#projects" (click)="go('projects', $event)">See my work</a>
+          <a class="pill" href="https://mmasif.com/Muhammad-Asif-Resume.pdf" target="_blank" rel="noopener">Resume <span class="arrow" aria-hidden="true">&#8599;</span></a>
+          <a class="pill" href="#contact" (click)="go('contact', $event)">Email <span class="arrow" aria-hidden="true">&#8599;</span></a>
+          <a class="pill" href="https://www.linkedin.com/in/mmasif/" target="_blank" rel="noopener">LinkedIn <span class="arrow" aria-hidden="true">&#8599;</span></a>
+        </div>
+      </div>
+
+      <div class="console fade-in" style="animation-delay:.5s" role="img" aria-label="Animated example of an AI agent workflow taking a ticket to a pull request">
+        <div class="console-bar" aria-hidden="true">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span>agent-run / DEMO-142</span>
+          <span class="run-state" id="runState"><b>Running</b></span>
+        </div>
+        <div class="console-graph" aria-hidden="true"><svg class="dg" id="heroGraph"></svg></div>
+        <div class="console-log" id="heroLog" aria-hidden="true"></div>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#about" (click)="go('about', $event)">Scroll</a>
+  </section>

@@ -1,0 +1,49 @@
+<mm-hero />
+
+@for (s of sections.slots; track s.remote) {
+  <div class="slot" [id]="'slot-' + s.remote">
+    @switch (s.state()) {
+      @case ('loaded') {
+        @if (!s.eager) {
+          <div class="wrap"><p class="mfe-badge" role="status">&#9889; <b>{{ s.remote }}</b> micro frontend loaded on demand in {{ s.ms() }} ms</p></div>
+        }
+        <ng-container *ngComponentOutlet="s.component()" />
+      }
+      @case ('failed') {
+        <div class="wrap">
+          <div class="mfe-card failed" role="status">
+            <span class="mfe-icon" aria-hidden="true">!</span>
+            <span class="mfe-text">
+              <span class="mfe-kicker">{{ s.label }} · micro frontend unavailable</span>
+              <span class="mfe-title">The {{ s.label }} section couldn't be loaded right now.</span>
+              <span class="mfe-meta">The rest of the page keeps working without it.</span>
+            </span>
+            <button type="button" class="pill small" (click)="sections.retry(s)">Retry</button>
+          </div>
+        </div>
+      }
+      @default {
+        @if (s.eager) {
+          <section class="section" aria-busy="true" style="min-height:40vh"></section>
+        } @else {
+          <div class="wrap">
+            <button type="button" class="mfe-card" [class.loading]="s.state() === 'loading'"
+                    [disabled]="s.state() === 'loading'" (click)="sections.go(s.anchor)"
+                    [attr.aria-label]="'Load the ' + s.label + ' micro frontend'">
+              <span class="mfe-icon" aria-hidden="true">&#9889;</span>
+              <span class="mfe-text">
+                <span class="mfe-kicker">{{ s.label }} · micro frontend</span>
+                <span class="mfe-title">
+                  @if (s.state() === 'loading') { Downloading the {{ s.label }} micro frontend&hellip; }
+                  @else { Load the {{ s.label }} micro frontend on demand }
+                </span>
+                <span class="mfe-meta">{{ s.blurb }} <code>remotes/{{ s.remote }}</code> · {{ s.state() === 'loading' ? 'fetching remoteEntry.json' : 'not downloaded yet' }}</span>
+              </span>
+              <span class="mfe-go" aria-hidden="true">{{ s.state() === 'loading' ? '' : 'Load' }} &darr;</span>
+            </button>
+          </div>
+        }
+      }
+    }
+  </div>
+}

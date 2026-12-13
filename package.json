@@ -2,14 +2,41 @@
   "name": "@mmasif/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
-  "private": true,
-  "dependencies": {},
-  "devDependencies": {
-    "@nx/js": "24.1.1",
-    "@nx/workspace": "24.1.1",
-    "nx": "24.1.1",
-    "typescript": "~6.0.3"
+  "scripts": {
+    "start": "nx run-many -t serve -p shell,about,knowledge,projects,workflow,experience,skills,contact,chat --parallel=10",
+    "build:all": "nx run-many -t build -p shell,about,knowledge,projects,workflow,experience,skills,contact,chat"
   },
-  "packageManager": "npm@11.6.2"
+  "private": true,
+  "devDependencies": {
+    "@angular-architects/native-federation": "~22.2.0",
+    "@angular-devkit/core": "~22.2.0",
+    "@angular-devkit/schematics": "~22.2.0",
+    "@angular/build": "~22.2.0",
+    "@angular/cli": "~22.2.0",
+    "@angular/compiler-cli": "~22.2.0",
+    "@angular/language-service": "~22.2.0",
+    "@nx/angular": "^24.1.1",
+    "@nx/js": "24.1.1",
+    "@nx/web": "24.1.1",
+    "@nx/workspace": "24.1.1",
+    "@schematics/angular": "~22.2.0",
+    "@swc/helpers": "~0.5.18",
+    "jsdom": "^27.1.0",
+    "nx": "24.1.1",
+    "tslib": "^2.3.0",
+    "typescript": "~6.0.3",
+    "vitest": "^4.0.8",
+    "@softarc/native-federation-orchestrator": "^4.10.0"
+  },
+  "packageManager": "npm@11.6.2",
+  "dependencies": {
+    "@angular/common": "~22.2.0",
+    "@angular/compiler": "~22.2.0",
+    "@angular/core": "~22.2.0",
+    "@angular/forms": "~22.2.0",
+    "@angular/platform-browser": "~22.2.0",
+    "@angular/router": "~22.2.0",
+    "rxjs": "~7.8.0",
+    "es-module-shims": "^2.8.0"
+  }
 }
