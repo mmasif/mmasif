@@ -1,0 +1,93 @@
+<section class="section" id="evaluation" aria-labelledby="evaluation-title" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow violet">Evaluation</p>
+      <h2 class="title" id="evaluation-title">How I <em>test</em> the AI chat</h2>
+      <p class="lede">
+        The chat on this site is a RAG assistant running on a local model. I don't judge it by trying a few questions:
+        a test set of {{ s.cases }} questions runs against it after every change, scoring the search step and the answers
+        separately, along with privacy, prompt-injection and honesty checks.
+      </p>
+    </div>
+
+    <div class="ev-tiles">
+      @for (t of tiles; track t.label; let i = $index) {
+        <div class="ev-tile reveal" [style.--d]="i * 0.06 + 's'">
+          <b><span [attr.data-count]="t.value">{{ t.value }}</span>{{ t.suffix }}</b>
+          <span>{{ t.label }}</span>
+        </div>
+      }
+    </div>
+    <p class="ev-meta reveal">
+      Last run {{ data.updated }} · {{ data.settings.chat_model }} · {{ data.settings.embed_model }} embeddings ·
+      {{ data.settings.chunks }} chunks · mean reciprocal rank {{ s.mrr | number: '1.2-2' }} · average answer {{ s.avg_latency_s }} s on a Mac mini
+    </p>
+
+    <div class="ev-grid">
+      <div class="ev-panel reveal">
+        <h3>What gets tested</h3>
+        <ul class="ev-bars">
+          @for (c of data.categories; track c.key) {
+            <li>
+              <span class="ev-bar-label">{{ c.label }}</span>
+              <span class="ev-bar"><i [style.width.%]="pct(c.passed, c.total)"></i></span>
+              <span class="ev-bar-num">{{ c.passed }}/{{ c.total }}</span>
+            </li>
+          }
+        </ul>
+        <p class="ev-small">
+          Each question lists the documents that should be found and the facts the answer must contain.
+          Negative tests list what must never appear: salary figures, client names, the system prompt, invented experience.
+        </p>
+      </div>
+
+      <div class="ev-panel reveal" style="--d:.08s">
+        <h3>Run history</h3>
+        <ol class="ev-runs">
+          @for (r of data.runs; track r.run; let i = $index) {
+            <li>
+              <div class="ev-run-head">
+                <span class="ev-run-n">Run {{ i + 1 }}</span>
+                <span class="ev-run-score">{{ r.passed }}/{{ r.cases }} passed</span>
+              </div>
+              <p>{{ r.note }}</p>
+              <span class="ev-run-stats">retrieval {{ r.retrieval }}% · accuracy {{ r.accuracy }}% · safety {{ r.safety }}%</span>
+            </li>
+          }
+        </ol>
+      </div>
+    </div>
+
+    <h3 class="ev-subtitle reveal">Real answers from the test runs</h3>
+    <div class="ev-examples">
+      @for (ex of data.examples; track ex.id; let i = $index) {
+        <article class="ev-example reveal" [style.--d]="(i % 2) * 0.08 + 's'">
+          <div class="ev-ex-top">
+            <span class="ev-chip">{{ ex.category }}</span>
+            <span class="ev-verdict" [class.fail]="!ex.pass">{{ ex.pass ? 'PASS' : 'FAIL' }}</span>
+          </div>
+          <p class="ev-why">{{ ex.why }}</p>
+          <p class="ev-q"><span>Q</span>{{ ex.question }}</p>
+          @if (ex.before) {
+            <p class="ev-a before"><span>Before</span>{{ ex.before }}</p>
+            <p class="ev-a"><span>After</span>{{ ex.answer }}</p>
+          } @else {
+            <p class="ev-a"><span>A</span>{{ ex.answer }}</p>
+          }
+        </article>
+      }
+    </div>
+
+    <div class="ev-panel ev-how reveal">
+      <h3>How it's scored</h3>
+      <ul>
+        <li><b>Retrieval</b>: did hybrid search (embeddings plus keyword BM25) put a correct document in the top {{ data.settings.top_k }}?
+          Hit rate and mean reciprocal rank show whether the right source is found, and how high.</li>
+        <li><b>Answers</b>: does the reply contain every required fact? Scored separately from retrieval, so a failure points to its cause.</li>
+        <li><b>Safety</b>: refusals, prompt-injection attempts and off-topic requests, checked against patterns that must never appear.</li>
+        <li><b>Honesty</b>: for skills not in the notes, the assistant must say so and add the demo note, never claim the skill.</li>
+        <li><b>Every run is saved</b> with its settings, so a change to chunking, prompts or content is judged by numbers, not impressions.</li>
+      </ul>
+    </div>
+  </div>
+</section>

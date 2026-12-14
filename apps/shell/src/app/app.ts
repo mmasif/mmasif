@@ -25,6 +25,7 @@ export class App {
     { label: 'Knowledge', anchor: 'lab' },
     { label: 'Projects', anchor: 'projects' },
     { label: 'AI workflow', anchor: 'workflow' },
+    { label: 'Evaluation', anchor: 'evaluation' },
     { label: 'Experience', anchor: 'experience' },
     { label: 'Skills', anchor: 'skills' },
   ];

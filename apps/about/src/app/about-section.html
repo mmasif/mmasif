@@ -3,13 +3,67 @@
       <div class="reveal">
         <p class="eyebrow">About</p>
         <h2 class="title" id="about-title">Architecting enterprise systems for the <em>agentic era</em></h2>
-      </div>
-      <div class="reveal" style="--d:.1s">
         <p>I'm a <strong>Technical Architect</strong> who still writes code. I've spent 18 years on software where a lot of people depend on the details: payroll for air traffic controllers, pension transfers for union members, and the forms every new hire fills out on day one.</p>
         <p>Today I lead the architecture of an enterprise <strong>HR compliance and onboarding platform</strong> built on Angular micro frontends, and I run <strong>custom AI agents</strong> that plan, code, review and test work straight from Jira and Aha! tickets.</p>
         <ul class="chips" aria-label="Focus areas">
           <li>Multi-agent AI</li><li>MCP</li><li>RAG</li><li>Claude &amp; GPT</li><li>Google ADK</li><li>Angular</li><li>React</li><li>Micro frontends</li><li>Node.js</li><li>Java / Spring Boot</li>
         </ul>
+        <button type="button" class="pill solid sb-toggle" (click)="toggle()"
+                [attr.aria-expanded]="open()" aria-controls="site-build">
+          {{ open() ? 'Hide the build story' : 'About this site' }}
+          <span class="sb-chev" [class.up]="open()" aria-hidden="true">▾</span>
+        </button>
+      </div>
+      <div class="about-visual reveal" style="--d:.1s">
+          <div class="stack" aria-hidden="true">
+            <div class="stack-glow"></div>
+            @for (layer of layers; track layer.name; let i = $index) {
+              @if (i > 0) {
+                <div class="stack-link"><i></i><i></i><i></i></div>
+              }
+              <div class="stack-layer" [class]="'stack-layer ' + layer.tone" [style.--i]="i">
+                <div class="stack-name"><b></b>{{ layer.name }}</div>
+                <ul>
+                  @for (p of layer.parts; track p) { <li>{{ p }}</li> }
+                </ul>
+              </div>
+            }
+            <p class="stack-caption"><span class="live"></span>request flowing through the stack</p>
+          </div>
       </div>
     </div>
+
+    @if (open()) {
+    <div class="wrap site-build" id="site-build" aria-labelledby="site-build-title">
+      <div class="sb-head">
+        <p class="eyebrow violet">About this site</p>
+        <h3 class="sb-title" id="site-build-title">Not another HTML resume. A working system, built the way I build <em>enterprise platforms</em>.</h3>
+        <p class="sb-lede">
+          Everything on this page runs on the same architecture and practices I use at work: micro frontends, a secured
+          API gateway, a RAG assistant on a local LLM, automated evaluation and guardrails. Here is what I built, step by step.
+        </p>
+        <a class="btn btn-ghost sb-git" href="https://github.com/mmasif/mmasif" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          View the source on GitHub: mmasif/mmasif
+        </a>
+      </div>
+
+      <ol class="sb-steps">
+        @for (step of steps; track step.title; let i = $index) {
+          <li class="sb-step" [style.animation-delay]="i * 0.05 + 's'">
+            <span class="sb-n">{{ (i + 1).toString().padStart(2, '0') }}</span>
+            <h4>{{ step.title }}</h4>
+            <p>{{ step.text }}</p>
+            <ul class="sb-tags">
+              @for (t of step.tags; track t) { <li>{{ t }}</li> }
+            </ul>
+          </li>
+        }
+      </ol>
+      <p class="sb-note">
+        The Angular workspace (shell, micro frontends and shared UI library) is public on GitHub. The assistant's knowledge base,
+        secrets and contact details are kept out of the repository by design.
+      </p>
+    </div>
+    }
   </section>

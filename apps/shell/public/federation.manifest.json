@@ -6,5 +6,6 @@
   "experience": "http://localhost:4201/remoteEntry.json",
   "skills": "http://localhost:4203/remoteEntry.json",
   "contact": "http://localhost:4204/remoteEntry.json",
-  "chat": "http://localhost:4205/remoteEntry.json"
+  "chat": "http://localhost:4205/remoteEntry.json",
+  "evaluation": "http://localhost:4209/remoteEntry.json"
 }

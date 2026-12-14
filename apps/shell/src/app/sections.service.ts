@@ -32,6 +32,7 @@ export class SectionsService {
     this.slot('knowledge', 'lab', 'Knowledge', 'Live diagrams of the architecture patterns I design.', true, './Knowledge'),
     this.slot('projects', 'projects', 'Projects', 'Agent systems and platforms, with live architecture briefs.', true, './Section'),
     this.slot('workflow', 'workflow', 'AI workflow', 'How my agents take a ticket to tested code.', false, './Section'),
+    this.slot('evaluation', 'evaluation', 'Evaluation', 'How I measure the RAG chat: retrieval, accuracy and safety on every change.', false, './Section'),
     this.slot('experience', 'experience', 'Experience', '18 years, from J2EE to micro frontends and AI agents.', false, './Section'),
     this.slot('skills', 'skills', 'Skills', 'The tools I reach for.', false, './Section'),
     this.slot('contact', 'contact', 'Contact', 'Email, resume and LinkedIn.', false, './Section'),
