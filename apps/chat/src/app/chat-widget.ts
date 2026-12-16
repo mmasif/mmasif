@@ -31,7 +31,7 @@ export class ChatWidget {
   ]);
   protected draft = '';
   protected readonly chips = [
-    { text: 'What does Asif do at Equifax?' },
+    { text: 'What does Asif do in his current role?' },
     { text: 'How has he used AI agents?' },
     { text: 'What roles is he looking for?' },
     { text: 'Tell me about his micro frontend work' },

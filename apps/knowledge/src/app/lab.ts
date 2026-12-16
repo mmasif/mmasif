@@ -84,11 +84,11 @@ export function startLab(kit) {
     w: 560, h: 300, lazy: true,
     groups: [{ x: 196, y: 8, w: 162, h: 284, label: 'MCP servers' }],
     nodes: {
-      agent: N(10, 120, 120, 60, 'AI agent', 'Claude / GPT'),
+      agent: N(10, 120, 120, 60, 'AI agent', 'LLM'),
       jira: N(214, 30, 126, 40, 'Jira'),
       gh: N(214, 90, 126, 40, 'GitHub'),
-      sonar: N(214, 150, 126, 40, 'SonarQube'),
-      fort: N(214, 210, 126, 40, 'Fortify'),
+      sonar: N(214, 150, 126, 40, 'Code quality'),
+      fort: N(214, 210, 126, 40, 'Security scan'),
       res: N(420, 120, 130, 60, 'Grounded action', 'fix + PR')
     },
     edges: [
@@ -99,8 +99,8 @@ export function startLab(kit) {
     steps: [
       { on: ['agent'], cap: 'The agent discovers which tools exist and what they accept.' },
       { on: ['jira'], edges: ['aj'], cap: 'tools/call jira.get_issue  →  requirements' },
-      { on: ['sonar'], edges: ['<aj', 'as'], cap: 'tools/call sonar.issues  →  code smells on the branch' },
-      { on: ['fort'], edges: ['<as', 'af'], cap: 'tools/call fortify.findings  →  security results' },
+      { on: ['sonar'], edges: ['<aj', 'as'], cap: 'tools/call quality.issues  →  code smells on the branch' },
+      { on: ['fort'], edges: ['<as', 'af'], cap: 'tools/call security.findings  →  security results' },
       { on: ['gh'], edges: ['<af', 'ag'], cap: 'tools/call github.create_pr  →  draft pull request' },
       { on: ['res'], edges: ['<ag', 'sr', 'fr'], ms: 1600, cap: 'Every change traces back to a real ticket and a real finding.' },
       { ms: 1800 }

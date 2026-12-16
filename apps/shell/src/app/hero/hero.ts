@@ -61,7 +61,7 @@ export class Hero implements AfterViewInit, OnDestroy {
       { on: ['orch'], edges: ['t-o'], subs: [['orch', 'routing']], log: ['orchestrator', 'acceptance criteria parsed, 4 checks'] },
       { on: ['plan'], edges: ['o-p'], log: ['planner', '3 tasks across forms remote and UI kit'] },
       { on: ['code'], edges: ['<o-p', 'o-c'], log: ['coder', 'branch feature/DEMO-142, schema + component'] },
-      { on: ['review'], edges: ['<o-c', 'o-r'], log: ['reviewer', 'SonarQube + Fortify via MCP: 2 fixes applied'] },
+      { on: ['review'], edges: ['<o-c', 'o-r'], log: ['reviewer', 'quality + security scans via MCP: 2 fixes applied'] },
       { on: ['test'], edges: ['<o-r', 'o-t'], log: ['tester', '14 unit tests written, 14 passing'] },
       { on: ['pr'], edges: ['t-pr', '<o-t'], subs: [['orch', 'complete'], ['pr', 'ready']], ms: 1500, log: ['orchestrator', 'pull request ready for engineer review', true], done: true },
       { ms: 2600 }
